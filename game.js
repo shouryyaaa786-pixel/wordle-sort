@@ -1,6 +1,11 @@
 let inp = document.querySelectorAll(".type");
 let word="";
 let currindex=0;
+let game = document.querySelector(".game");
+let alp=document.querySelector(".discarded")
+
+
+function adder(inp){
 
 inp.forEach((input, index) => {
     input.addEventListener("input", function () {
@@ -28,7 +33,8 @@ inp.forEach((input, index) => {
 
     
 });
-
+}
+adder(inp);
 
 function mainalgo(){
 
@@ -55,11 +61,31 @@ function mainalgo(){
         }
         else{
             input.classList.add("brown");
+            alp.textContent+=letter;
+            alp.textContent+=" ";
+            
         }
     });
 
     if(result===word.toUpperCase()){
         console.log("You Won!");
+    }else{
+
+        let row=document.createElement("div");
+        row.classList.add("row");
+        for(let i=0;i<6;i++){
+            let input=document.createElement("input");
+            input.classList.add("type");
+            input.maxLength=1;
+
+            row.appendChild(input);
+
+            
+        }
+        game.appendChild(row);
+            inp = row.querySelectorAll(".type");
+            inp[0].focus();
+            adder(inp);
     }
 }
 
