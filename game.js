@@ -2,18 +2,23 @@ let inp = document.querySelectorAll(".type");
 let word = "";
 let currindex = 0;
 let game = document.querySelector(".game");
-let alp = document.querySelector(".discarded")
-let buttons = document.querySelectorAll(".navbar button")
-let addercnt=0;
-fin=false;
+let alp = document.querySelector(".discarded");
+let buttons = document.querySelectorAll(".navbar button");
+let addercnt = 0;
+let fin = false;
+let advisor = document.querySelector(".catadv");
+// let category="technology"
 
 
 
-function finish(){
-    if(fin===true){
+
+
+
+function finish() {
+    if (fin === true) {
         return;
     }
-    
+
 }
 
 
@@ -75,21 +80,21 @@ function mainalgo() {
         else {
             input.classList.add("brown");
 
-            if(!alp.textContent.includes(letter)){
-            alp.textContent += letter;
-            alp.textContent += " ";
+            if (!alp.textContent.includes(letter)) {
+                alp.textContent += letter;
+                alp.textContent += " ";
             }
 
         }
     });
 
     if (result === word.toUpperCase()) {
-        console.log("You Won!");
+        alert("You Won!");
 
     } else {
 
 
-        if(addercnt==5){
+        if (addercnt == 5) {
             finish();
             return;
         }
@@ -104,15 +109,23 @@ function mainalgo() {
             input.maxLength = 1;
 
             row.appendChild(input);
-          
+
 
 
         }
         game.appendChild(row);
         inp = row.querySelectorAll(".type");
+        inp[0].classList.add("definp")
         inp[0].focus();
         adder(inp);
-          addercnt++;
+        addercnt++;
+        
+        let hintlen=Math.floor(Math.random()*6)+1;
+          
+        if(addercnt%2==0&&addercnt>0){
+            
+          console.log(hintlen);
+        }
     }
 }
 
@@ -125,6 +138,9 @@ function mainalgo() {
 // })
 
 async function getWord() {
+
+
+
     // let response=await fetch(
     //   "https://random-word-api.herokuapp.com/word?length=6"
 
@@ -142,6 +158,10 @@ async function getWord() {
             buttons.forEach(button => {
                 button.addEventListener("click", function () {
                     let category = this.dataset.category;
+                    //  console.log(category);
+                    advisor.textContent = `The category is ${category}`;
+                    advisor.hidden=false;
+
                     let filtered = data.words.filter(item => item.category === category);
                     let random = filtered[Math.floor(Math.random() * filtered.length)];
 
@@ -150,13 +170,29 @@ async function getWord() {
                         return;
                     }
 
-                    console.log(data);
-                    console.log(typeof data);
-                    console.log(Array.isArray(data));
+                   
+
+
+                    // console.log(data);
+                    // console.log(typeof data);
+                    // console.log(Array.isArray(data));
 
 
                     word = random.word.toUpperCase();
                     console.log(word);
+
+
+                    //hint logic
+
+                    
+                   
+
+                    //  if(addercnt%2&&addercnt!=0){
+                    //     console.log(`the ${hintlen} alphabet is word[hintlen]`);
+                    //  }
+
+
+
                 });
             });
 
@@ -185,3 +221,8 @@ async function getWord() {
 
 
 getWord();
+
+
+function hint(){
+    
+}
