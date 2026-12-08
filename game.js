@@ -7,7 +7,19 @@ let buttons = document.querySelectorAll(".navbar button");
 let addercnt = 0;
 let fin = false;
 let advisor = document.querySelector(".catadv");
+let nword=document.querySelector(".next");
+let pagain=document.querySelector(".reset");
 // let category="technology"
+
+
+
+
+
+nword.addEventListener("click",function(){
+    localStorage.removeItem("word");
+    location.reload();
+})
+
 
 
 
@@ -58,6 +70,7 @@ function mainalgo() {
 
     let result = ""
 
+
     inp.forEach((input, index) => {
         result += input.value.toUpperCase();
     });
@@ -72,13 +85,16 @@ function mainalgo() {
 
         if (letter == word[index]) {
             input.classList.add("green");
+             input.disabled=true;
         }
 
         else if (word.includes(letter)) {
             input.classList.add("yellow")
+            input.disabled=true;
         }
         else {
             input.classList.add("brown");
+             input.disabled=true;
 
             if (!alp.textContent.includes(letter)) {
                 alp.textContent += letter;
@@ -119,8 +135,8 @@ function mainalgo() {
         inp[0].focus();
         adder(inp);
         addercnt++;
-        
-        let hintlen=Math.floor(Math.random()*6)+1;
+
+        let hintlen=Math.floor(Math.random()*6) ;
           
         if(addercnt%2==0&&addercnt>0){
             
@@ -137,65 +153,126 @@ function mainalgo() {
 //     console.log(dets.key);
 // })
 
-async function getWord() {
+// async function getWord() {
 
 
 
-    // let response=await fetch(
-    //   "https://random-word-api.herokuapp.com/word?length=6"
+//     // let response=await fetch(
+//     //   "https://random-word-api.herokuapp.com/word?length=6"
 
-    // )
+//     // )
 
-    // let data=await response.json();
+//     // let data=await response.json();
 
 
-    // word=data[0].toUpperCase();
-    // console.log(word);
+//     // word=data[0].toUpperCase();
+//     // console.log(word);
 
-    let response = await fetch("game.json")
-        .then(res => res.json())
-        .then(data => {
-            buttons.forEach(button => {
-                button.addEventListener("click", function () {
-                    let category = this.dataset.category;
-                    //  console.log(category);
-                    advisor.textContent = `The category is ${category}`;
-                    advisor.hidden=false;
+//     let response = await fetch("game.json")
+//         .then(res => res.json())
+//         .then(data => {
+//             buttons.forEach(button => {
+//                 button.addEventListener("click", function () {
+//                     let category = this.dataset.category;
+//                     //  console.log(category);
+//                     advisor.textContent = `The category is ${category}`;
+//                     advisor.hidden=false;
 
-                    let filtered = data.words.filter(item => item.category === category);
-                    let random = filtered[Math.floor(Math.random() * filtered.length)];
+//                     let filtered = data.words.filter(item => item.category === category);
+//                     let random = filtered[Math.floor(Math.random() * filtered.length)];
 
-                    if (filtered.length === 0) {
-                        console.log("No words found");
-                        return;
-                    }
+//                     if (filtered.length === 0) {
+//                         console.log("No words found");
+//                         return;
+//                     }
+
+//                     let savedword = localStorage.getItem("word");
+//                     if(savedword){
+//                         word=savedword;
+//                         console.log(`The saved word is ${word}`);
+//                         localStorage.removeItem("word");
+//                     }
 
                    
 
 
-                    // console.log(data);
-                    // console.log(typeof data);
-                    // console.log(Array.isArray(data));
+//                     // console.log(data);
+//                     // console.log(typeof data);
+//                     // console.log(Array.isArray(data));
 
 
-                    word = random.word.toUpperCase();
-                    console.log(word);
+//                     word = random.word.toUpperCase();
+//                     console.log(word);
+//                     localStorage.setItem("word",word);
 
 
-                    //hint logic
+//                     //hint logic
 
                     
                    
 
-                    //  if(addercnt%2&&addercnt!=0){
-                    //     console.log(`the ${hintlen} alphabet is word[hintlen]`);
-                    //  }
+//                     //  if(addercnt%2&&addercnt!=0){
+//                     //     console.log(`the ${hintlen} alphabet is word[hintlen]`);
+//                     //  }
 
 
 
-                });
+//                 });
+//             });
+
+//         });
+
+let wordd = "";
+
+async function getWord(){
+    try{
+        let res=await fetch("game.json");
+        let data=await res.json();
+         wordd=data.words;
+         let savedword = localStorage.getItem("word");
+                    if(savedword){
+                        word=savedword;
+                        console.log(`The saved word is ${word}`);
+                        localStorage.removeItem("word");
+                    }
+         
+    }catch(error){
+        console.log("Error fetching data:", error);
+        advisor.textContent="data not fetched";
+        advisor.hidden=false;
+    }
+}
+
+
+
+
+function startGame(category){
+    if(wordd.length===0){
+        advisor.textContent="words not fetched";
+        advisor.hidden=false;
+        return;
+    }
+      let filtered = wordd.filter(item => item.category === category);
+                    let random = filtered[Math.floor(Math.random() * filtered.length)];
+                        word = random.word.toUpperCase();
+                        console.log(word);
+                        localStorage.setItem("word",word);
+                        currentCategory=category;
+}
+
+
+
+
+        buttons.forEach(button=>{
+            button.addEventListener("click",function(){
+                let category=this.dataset.category;
+                //  console.log(category);
+                advisor.textContent=`${category}`
+                advisor.hidden=false;
+                startGame(category);
+
             });
-
+            
         });
 
 
@@ -212,7 +289,7 @@ async function getWord() {
     //  }
 
     //  })
-}
+
 
 
 
@@ -221,6 +298,15 @@ async function getWord() {
 
 
 getWord();
+
+pagain.addEventListener("click",function(){
+ localStorage.setItem("word",word);
+//  localStorage.setItem("category",category);  
+    
+     location.reload();
+
+    
+})
 
 
 function hint(){
