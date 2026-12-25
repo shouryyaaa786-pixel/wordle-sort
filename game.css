@@ -62,3 +62,22 @@ input{
     font-size: 50px;
     color: #333;
  } */
+
+ .simple-keyboard {
+    touch-action: manipulation;
+}
+
+.simple-keyboard .hg-button.brown{
+   background:#8b5a2b;
+   color:white;
+}
+
+.simple-keyboard .hg-button.yellow{
+   background:yellow;
+   color:white
+
+}
+.simple-keyboard .hg-button.green{
+   background:green;
+   color:white;
+}
