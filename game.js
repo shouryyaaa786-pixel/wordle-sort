@@ -1,3 +1,21 @@
+let stats=JSON.parse(localStorage.getItem("stats"))||{
+    played:0,
+    wins:0,
+    loss:0
+}
+
+function savestat(){
+    localStorage.setItem("stats",JSON.stringify(stats));
+
+}
+
+function winpercent(){
+    if(stats.played==0)return 0;
+
+    return Math.round((stats.wins/stats.played)*100);
+}
+
+
 let inp = document.querySelectorAll(".type");
 let word = "";
 let currindex = 0;
@@ -163,7 +181,13 @@ function mainalgo() {
         }
     });
 
+
+
     if (result === word.toUpperCase()) {
+
+        stats.played++;
+        stats.wins++;
+        savestat();
         alert("You Won!");
 
         let streak = parseInt(document.querySelector("p").textContent.split(":")[1]) || 0;
@@ -179,6 +203,9 @@ function mainalgo() {
 
 
         if (addercnt == 5) {
+            stats.played++;
+            stats.loss++;
+            savestat();
             finish();
             alert(`You Lost! The word was ${word}`);
             return;
