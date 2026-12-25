@@ -12,7 +12,12 @@ let pagain = document.querySelector(".reset");
 
 
 nword.addEventListener("click", function () {
-    localStorage.removeItem("word");
+    localStorage.setItem("category", currentCategory);
+    let filtered=wordd.filter(item=>item.category===currentCategory);
+
+    let random = filtered[Math.floor(Math.random() * filtered.length)];
+    word = random.word.toUpperCase();
+    localStorage.setItem("word",word);
     getWord();
     location.reload();
 })
@@ -67,7 +72,7 @@ const myKeyboard = new Keyboard({
     },
 
     onKeyPress: button => handler(button)
-    
+
 
 });
 
@@ -75,12 +80,12 @@ const myKeyboard = new Keyboard({
 
 function adder(inp) {
 
-    const inputs=inp;
+    const inputs = inp;
 
     inp.forEach((input, index) => {
 
-        input.addEventListener("focus",function(){
-            activeInput=this;
+        input.addEventListener("focus", function () {
+            activeInput = this;
         })
         input.addEventListener("input", function () {
             if (this.value.length == 1 && index < inputs.length - 1) {
@@ -101,7 +106,7 @@ function adder(inp) {
 
         });
 
-//enter key 
+        //enter key 
         input.addEventListener("keydown", function (dets) {
             if (dets.key === "Enter") {
                 mainalgo();
@@ -143,12 +148,12 @@ function mainalgo() {
         else if (word.includes(letter)) {
             input.classList.add("yellow")
             input.disabled = true;
-            myKeyboard.addButtonTheme(letter,"yellow");
+            myKeyboard.addButtonTheme(letter, "yellow");
         }
         else {
             input.classList.add("brown");
             input.disabled = true;
-            myKeyboard.addButtonTheme(letter,"brown");
+            myKeyboard.addButtonTheme(letter, "brown");
 
             if (!alp.textContent.includes(letter)) {
                 alp.textContent += letter;
@@ -161,11 +166,21 @@ function mainalgo() {
     if (result === word.toUpperCase()) {
         alert("You Won!");
 
+        let streak = parseInt(document.querySelector("p").textContent.split(":")[1]) || 0;
+        streak++;
+
+        localStorage.setItem("streak", streak);
+        return;
+
+        
+        
+
     } else {
 
 
         if (addercnt == 5) {
             finish();
+            alert(`You Lost! The word was ${word}`);
             return;
         }
 
@@ -209,8 +224,14 @@ async function getWord() {
         let res = await fetch("game.json");
         let data = await res.json();
         wordd = data.words;
+        let savedCategory=localStorage.getItem("category");
+
+        let defaultButton=[...buttons].find(button=>button.dataset.category===savedCategory);
+
+        (defaultButton||buttons[0]).click();
+        category=savedCategory||buttons[0].dataset.category;
         let savedword = localStorage.getItem("word");
-        category = localStorage.getItem("category");
+        // category = savedCategory||buttons[0].dataset.category;
         advisor.textContent = `The category is ${category}`;
         advisor.hidden = false;
         if (savedword) {
