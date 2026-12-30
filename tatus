@@ -1,0 +1,14 @@
+bd5ac6b | Ashmit | ashmitkatiyar222@gmail.com | feat: add README file with game description, features, and setup instructions
+c1fc205 | Ashmit | ashmitkatiyar222@gmail.com | refactor: enhance CSS styles for improved layout and responsiveness; update HTML structure for keyboard integration
+6210649 | Ashmit | ashmitkatiyar222@gmail.com | refactor: remove unused CSS styles for cleaner code
+f3c5f9b | Ashmit | ashmitkatiyar222@gmail.com | feat: add game statistics tracking and display functionality
+50fb450 | Ashmit | ashmitkatiyar222@gmail.com | feat: add streak tracking and update word selection logic
+cc3f7bb | Ashmit | ashmitkatiyar222@gmail.com | added virtual keyboard
+5c9914a | Shouryyaaa | shouryyaaa786@gmail.com | refactor: restructure HTML and CSS for layout consistency; add event listeners for game controls
+78c4b32 | Shouryyaaa | shouryyaaa786@gmail.com | sample commit
+0484250 | Shouryyaaa | shouryyaaa786@gmail.com | added input stop for rows
+86a8724 | Shouryyaaa | shouryyaaa786@gmail.com | way to show discarded letters
+c689c20 | Shouryyaaa | shouryyaaa786@gmail.com | game-logic
+8035e8e | Shouryyaaa | shouryyaaa786@gmail.com | added backspace in input box using focus
+ffd6bc4 | Shouryyaaa | shouryyaaa786@gmail.com | added api and input boxes
+fd423e9 | Shouryyaaa | shouryyaaa786@gmail.com | first commit
