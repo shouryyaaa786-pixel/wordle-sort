@@ -3,6 +3,7 @@ it is a wordle type game which i made using javascript css and html with local j
 
 ![alt text](image.png)
 
+![alt text](image-1.png)
 ## features
 1. live mapping of letters in the virtual keyword
 2. default 5 categories to choose from 
