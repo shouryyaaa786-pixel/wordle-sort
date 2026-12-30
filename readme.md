@@ -10,6 +10,8 @@ it is a wordle type game which i made using javascript css and html with local j
 3. stat that shows game played,games won lost,win%
 4. option to reset or select next word mid game
 
+## LIVE DEMO
+https://wordle-sort.vercel.app/
 
 ## Tech Stack
 
@@ -18,7 +20,7 @@ HTML ,CSS, Javascript
 ## Run locally
 
 clone the repository 
-git clone YOUR_REPOSITORY_LINK
+git clone https://github.com/shouryyaaa786-pixel/wordle-sort
 Open the project in VS Code.
 
 Run the project using Live Server or your preferred local development server.
