@@ -1,7 +1,7 @@
 ## guess-word
 it is a wordle type game which i made using javascript css and html with local json data which i created with the help of ai.
 
-
+![alt text](image.png)
 
 ## features
 1. live mapping of letters in the virtual keyword
